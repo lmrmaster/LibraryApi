@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.stream.Collectors;
 
-@Service
+@Service("userDetailsService")
 @RequiredArgsConstructor
 public class UserService implements org.springframework.security.core.userdetails.UserDetailsService {
 

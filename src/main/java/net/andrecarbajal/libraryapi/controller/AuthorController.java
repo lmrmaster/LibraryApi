@@ -1,12 +1,12 @@
+
 package net.andrecarbajal.libraryapi.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import net.andrecarbajal.libraryapi.application.service.AuthorService;
 import net.andrecarbajal.libraryapi.domain.author.Author;
 import net.andrecarbajal.libraryapi.domain.author.AuthorRecord;
-import net.andrecarbajal.libraryapi.domain.author.AuthorRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,57 +18,45 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AuthorController {
 
-    private final AuthorRepository authorRepository;
+    private final AuthorService authorService;
 
     @PostMapping
-    @Transactional
     @Operation(summary = "Create a new author")
     public ResponseEntity<Author> createAuthor(@RequestBody AuthorRecord data) {
-        Author author = Author.builder()
-                .name(data.name())
-                .lastName(data.lastName())
-                .build();
-        authorRepository.save(author);
-        return ResponseEntity.ok(author);
+        return ResponseEntity.ok(authorService.createAuthor(data));
     }
 
     @GetMapping
     @Operation(summary = "Get all authors")
     public ResponseEntity<List<Author>> getAuthors() {
-        return ResponseEntity.ok(authorRepository.findAll());
+        return ResponseEntity.ok(authorService.getAuthors());
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get an author by ID")
     public ResponseEntity<Author> getAuthor(@PathVariable Long id) {
-        return authorRepository.findById(id)
+        return authorService.getAuthor(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    @Transactional
     @Operation(summary = "Update an author by ID")
-    public ResponseEntity<Author> updateAuthor(@PathVariable Long id, @RequestBody AuthorRecord data) {
-        Author author = authorRepository.findById(id).orElse(null);
-        if (author == null) {
-            return ResponseEntity.notFound().build();
-        }
-        author.setName(data.name());
-        author.setLastName(data.lastName());
-        authorRepository.save(author);
-        return ResponseEntity.ok(author);
+    public ResponseEntity<Author> updateAuthor(
+            @PathVariable Long id,
+            @RequestBody AuthorRecord data) {
+
+        return authorService.updateAuthor(id, data)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    @Transactional
     @Operation(summary = "Delete an author by ID")
     public ResponseEntity<Void> deleteAuthor(@PathVariable Long id) {
-        Author author = authorRepository.findById(id).orElse(null);
-        if (author == null) {
-            return ResponseEntity.notFound().build();
-        }
-        authorRepository.delete(author);
-        return ResponseEntity.noContent().build();
+        return authorService.deleteAuthor(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
+

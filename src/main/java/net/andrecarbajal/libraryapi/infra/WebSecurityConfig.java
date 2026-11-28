@@ -23,21 +23,16 @@ public class WebSecurityConfig {
 
     private final UserService userService;
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
-                .httpBasic(Customizer.withDefaults())
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.GET).permitAll()
-                        .requestMatchers("/api/v1/users/**").permitAll()
-                        .requestMatchers("/api/v1/author/**").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/api/v1/publisher/**").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/api/v1/book/**").hasRole("ADMIN")
-                        .anyRequest().authenticated())
-                .build();
-    }
+   @Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    return http
+        .csrf(AbstractHttpConfigurer::disable)
+        .authorizeHttpRequests(authorize -> authorize
+            .anyRequest().permitAll()
+        )
+        .build();
+}
+
 
     @Bean
     public AuthenticationProvider authenticationProvider() {

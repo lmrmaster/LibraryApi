@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/libraryApi?useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: root
+    password: Lmr@137162
 
   jpa:
     show-sql: true
