@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LibraryApi
 
 ## Description
@@ -132,3 +133,6 @@ The API documentation is generated using `Springdoc OpenAPI`. This allows for in
 
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+=======
+# LibraryApi
+>>>>>>> 4bd08cf69f97f6f2a0495a055f39b659069ee2f0
